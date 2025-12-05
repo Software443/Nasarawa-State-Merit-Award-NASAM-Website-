@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nomination Form</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Poppins", sans-serif;
+            background-color: #0d0d0d;
+            /* Dark site theme */
+            color: #ffffff;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            background: #1a1a1a;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 215, 0, 0.25);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 32px;
+            color: #FFD700;
+            /* Gold accent */
+            margin-bottom: 15px;
+        }
+
+        p.description {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 15px;
+            color: #cccccc;
+        }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 6px;
+            margin-top: 20px;
+            color: #f2f2f2;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            background: #141414;
+            color: white;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #FFD700;
+            box-shadow: 0 0 8px #ffd70070;
+        }
+
+        textarea {
+            min-height: 120px;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            margin-top: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #FFD700, #b89700);
+            color: #000;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Nomination Form</h1>
+        <p class="description">Please complete the form below to submit your nomination.</p>
+
+        <form action="#" method="POST">
+
+            <label for="nominee-name">Nominee Full Name</label>
+            <input type="text" id="nominee-name" name="nominee_name" required>
+
+            <label for="nominee-email">Nominee Email</label>
+            <input type="email" id="nominee-email" name="nominee_email" required>
+
+            <label for="nominee-role">Nominee Role / Position</label>
+            <input type="text" id="nominee-role" name="nominee_role">
+
+            <label for="category">Award Category</label>
+            <select id="category" name="category" required>
+                <option value="">-- Select Category --</option>
+                <option value="leadership">Leadership Excellence</option>
+                <option value="innovation">Innovation & Creativity</option>
+                <option value="impact">Community Impact</option>
+                <option value="service">Outstanding Service</option>
+            </select>
+
+            <label for="reason">Why are you nominating this person?</label>
+            <textarea id="reason" name="reason" required></textarea>
+
+            <label for="nominator-name">Your Full Name</label>
+            <input type="text" id="nominator-name" name="nominator_name" required>
+
+            <label for="nominator-email">Your Email</label>
+            <input type="email" id="nominator-email" name="nominator_email" required>
+
+            <button type="submit">Submit Nomination</button>
+
+        </form>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/png" href="/mnt/data/d77d74fd-4c89-4754-97ee-bb2393894422.png" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NASMA – Nasarawa State Merit Awards</title>
+    <style>
+        :root {
+            --green: #0a5c36;
+            --gold: #d4af37;
+            --light-gold: #f5e6b3;
+            --dark: #0f0f0f;
+            --bg: #f8f8f8;
+            --radius: 14px;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", sans-serif;
+            background: var(--bg);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--green);
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.5)),
+                url('https://images.unsplash.com/photo-1587825140708-1c9d31146a77?q=80&w=2070') center/cover;
+            padding: 120px 5%;
+            color: white;
+            text-align: left;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            max-width: 600px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            max-width: 600px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--dark);
+            padding: 12px 28px;
+            font-size: 1rem;
+            border-radius: var(--radius);
+            text-decoration: none;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        section {
+            padding: 70px 5%;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--green);
+            font-size: 2rem;
+            margin-bottom: 40px;
+        }
+
+        .about {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about img {
+            width: 100%;
+            border-radius: var(--radius);
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: var(--radius);
+            border: 2px solid var(--light-gold);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .footer {
+            background: var(--green);
+            color: white;
+            padding: 40px 5%;
+            text-align: center;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class=\"logo\"><img src="/mnt/data/d77d74fd-4c89-4754-97ee-bb2393894422.png" alt="NASMA Logo"
+                style="height:60px; object-fit:contain;" /></div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#awards">Award Categories</a>
+            <a href="#nominate">Nominate</a>
+            <a href="#sponsors">Sponsors</a>
+        </nav>
+    </header>
+
+    <section class=\"hero\">
+        <img src="/mnt/data/d77d74fd-4c89-4754-97ee-bb2393894422.png" alt="NASMA Logo"
+            style="height:90px; margin-bottom:20px;" />
+        <h1>Celebrating Excellence in Nasarawa State</h1>
+        <p>The Nasarawa State Merit Awards (NASMA) recognizes individuals, institutions, and initiatives that are
+            driving growth, excellence, and community impact across the state.</p>
+        <a href="#nominate" class="btn">Nominate a Candidate</a>
+    </section>
+
+    <section id="about">
+        <h2>About NASMA</h2>
+        <div class="about">
+            <img src="https://images.unsplash.com/photo-1515165562835-c4c2b67a94cb?q=80&w=2070" alt="Award Image" />
+            <div>
+                <p>The Nasarawa State Merit Awards Group (NASMAG) was established to celebrate outstanding individuals
+                    and organizations contributing to the development of Nasarawa State. The annual event promotes
+                    excellence across various sectors including education, health, sports, entrepreneurship, and
+                    community service.</p>
+                <p>Through this initiative, we inspire future leaders, strengthen community ties, and showcase the best
+                    of Nasarawa’s talent and impact.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="awards">
+        <h2>Award Categories</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Education</h3>
+                <p>Honoring individuals and institutions improving educational outcomes.</p>
+            </div>
+            <div class="card">
+                <h3>Health</h3>
+                <p>Recognizing initiatives and professionals advancing public health.</p>
+            </div>
+            <div class="card">
+                <h3>Sports</h3>
+                <p>Celebrating exceptional athletic achievements and contributions.</p>
+            </div>
+            <div class="card">
+                <h3>Community Service</h3>
+                <p>Acknowledging service-driven individuals and groups building communities.</p>
+            </div>
+            <div class="card">
+                <h3>Entrepreneurship</h3>
+                <p>Highlighting innovative entrepreneurs transforming the local economy.</p>
+            </div>
+            <div class="card">
+                <h3>Public Service</h3>
+                <p>Honoring exemplary governance, integrity, and public leadership.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="nominate">
+        <h2>Nominate an Outstanding Individual</h2>
+        <p style="text-align:center; max-width:700px; margin:auto;">Do you know someone making a meaningful impact in
+            Nasarawa State? Nominate them for recognition.</p>
+        <div style="text-align:center; margin-top:20px;">
+            <a href="#" class="btn">Submit Nomination</a>
+        </div>
+    </section>
+
+    <section id="sponsors">
+        <h2>Our Sponsors</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Gold Sponsors</h3>
+                <p>Exclusive branding, speaking opportunities & premium visibility.</p>
+            </div>
+            <div class="card">
+                <h3>Silver Sponsors</h3>
+                <p>Logo placement, media mentions & event recognition.</p>
+            </div>
+            <div class="card">
+                <h3>Bronze Sponsors</h3>
+                <p>Partnership recognition and promotional benefits.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class=\"footer\">
+        <img src="/mnt/data/d77d74fd-4c89-4754-97ee-bb2393894422.png" alt="NASMA Logo"
+            style="height:70px; margin-bottom:15px;" />
+        <p>© 2025 Nasarawa State Merit Awards (NASMA). All Rights Reserved.</p>
+    </div>
+
+</body>
+
+</html>

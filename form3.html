@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NASMA Nomination Portal</title>
+
+    <style>
+        /* Global Styles */
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f4f4;
+            color: #222;
+        }
+
+        header {
+            background: #063a25;
+            padding: 20px;
+            text-align: center;
+            color: #fff;
+        }
+
+        nav a {
+            color: #fff;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* ---------------------------
+            HERO SECTION WITH FADE-IN
+        --------------------------- */
+        .hero {
+            background: url('Award4.jpg') center/cover no-repeat;
+            text-align: center;
+            padding: 120px 20px;
+            color: white;
+
+            /* Fade-in animation */
+            opacity: 0;
+            animation: fadeIn 2.5s ease-in-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn {
+            display: inline-block;
+            background: #fff;
+            color: #7a1212;
+            padding: 12px 25px;
+            border-radius: 4px;
+            margin-top: 15px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        /* ---------------------------
+            NOMINATION FORM
+        --------------------------- */
+        .form-section {
+            background: #fff;
+            width: 85%;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-section h2 {
+            text-align: center;
+            color: #7a1212;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 20px;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #7a1212;
+            color: white;
+            border: none;
+            margin-top: 20px;
+            padding: 12px;
+            width: 100%;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #5c0e0e;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #7a1212;
+            color: white;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>NASMA — Nasarawa State Merit Awards</h1>
+        <nav>
+            <a href="#hero">Home</a>
+            <a href="#nominate">Nomination</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION WITH FADE-IN -->
+    <section id="hero" class="hero">
+        <h1>Celebrating Excellence in Nasarawa State</h1>
+        <p>The Nasarawa State Merit Awards (NASMA) recognizes individuals, institutions, and initiatives
+            that are driving growth, excellence, and community impact across the state.</p>
+        <a href="#nominate" class="btn">Nominate a Candidate</a>
+    </section>
+
+    <!-- NOMINATION FORM -->
+    <section id="nominate" class="form-section">
+        <h2>Nomination Form</h2>
+
+        <form>
+
+            <label>Nominee Full Name</label>
+            <input type="text" placeholder="Enter nominee's name" required>
+
+            <label>Nominee Phone Number</label>
+            <input type="tel" placeholder="081xxxxxxxx" required>
+
+            <label>Nominee Email</label>
+            <input type="email" placeholder="Enter nominee's email">
+
+            <label>Category of Nomination</label>
+            <select required>
+                <option value="">-- Select Category --</option>
+                <option>Education Excellence Award</option>
+                <option>Health & Medical Impact Award</option>
+                <option>Innovation & Technology Award</option>
+                <option>Agriculture & Food Security Award</option>
+                <option>Public Service Award</option>
+                <option>Entrepreneurship Award</option>
+            </select>
+
+            <label>Why Are You Nominating This Person?</label>
+            <textarea rows="5" placeholder="Write your nomination justification..." required></textarea>
+
+            <label>Your Full Name</label>
+            <input type="text" placeholder="Your name" required>
+
+            <label>Your Phone Number</label>
+            <input type="tel" placeholder="Your phone number" required>
+
+            <button type="submit">Submit Nomination</button>
+        </form>
+    </section>
+
+    <footer id="contact">
+        <p>NASMA © 2025 — Nasarawa State Merit Awards</p>
+    </footer>
+
+</body>
+
+</html>

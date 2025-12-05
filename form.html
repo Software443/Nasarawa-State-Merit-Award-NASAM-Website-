@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nomination Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 40px;
+        }
+
+        .nomination-container {
+            max-width: 700px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        label {
+            font-weight: 600;
+            margin-top: 15px;
+            display: block;
+            color: #444;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            height: 120px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #063a25;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #d4af37;
+        }
+
+        .section-title {
+            margin-top: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #222;
+            text-decoration: underline;
+        }
+
+        p.description {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 15px;
+            color: #a78904;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nomination-container">
+        <h2>Nomination Form</h2>
+        <p class="description">Please complete the form below to submit your nomination.</p>
+
+        <form action="#" method="post">
+
+            <!-- Nominator Details -->
+            <div class="section-title">Your Information (Nominator)</div>
+
+            <label>Your Full Name</label>
+            <input type="text" name="nominator_name" required>
+
+            <label>Your Email</label>
+            <input type="email" name="nominator_email" required>
+
+            <label>Your Phone Number</label>
+            <input type="tel" name="nominator_phone" required>
+
+            <!-- Nominee Details -->
+            <div class="section-title">Nominee Information</div>
+
+            <label>Nominee Full Name</label>
+            <input type="text" name="nominee_name" required>
+
+            <label>Nominee Email</label>
+            <input type="email" name="nominee_email" required>
+
+            <label>Nominee Phone Number</label>
+            <input type="tel" name="nominee_phone" required>
+
+            <label>Relationship to Nominee</label>
+            <input type="text" name="relationship" placeholder="E.g., colleague, manager, friend" required>
+
+            <!-- Nomination Criteria -->
+            <div class="section-title">Nomination Details</div>
+
+            <label>Why are you nominating this person?</label>
+            <textarea name="reason" required></textarea>
+
+            <label>Key Contributions or Achievements</label>
+            <textarea name="achievements" required></textarea>
+
+            <label>Category of Nomination</label>
+            <select name="category" required>
+                <option value="">-- Select Category --</option>
+                <option value="Leadership">Leadership</option>
+                <option value="Community Impact">Community Impact</option>
+                <option value="Innovation">Innovation</option>
+                <option value="Excellence in Service">Excellence in Service</option>
+                <option value="Teamwork">Teamwork</option>
+            </select>
+
+            <button type="submit">Submit Nomination</button>
+        </form>
+    </div>
+
+</body>
+
+</html>

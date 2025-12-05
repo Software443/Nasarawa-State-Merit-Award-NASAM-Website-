@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/png" href="NAMSA logo.jpg" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NASMA – Nasarawa State Merit Awards</title>
+
+    <style>
+        :root {
+            --green: #0a5c36;
+            --gold: #d4af37;
+            --light-gold: #f5e6b3;
+            --dark: #0f0f0f;
+            --bg: #f8f8f8;
+            --radius: 14px;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", sans-serif;
+            background: var(--bg);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--green);
+            color: white;
+            padding: 3px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+        }
+
+        /* ------------------------ HERO SECTION ------------------------- */
+
+        .hero {
+            background-image: url("President-Tinubu-inaugurates-multi-billion-Lafia-flyover4.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            padding: 120px 20px;
+            color: white;
+            position: relative;
+
+            /* FADE-IN ANIMATION */
+            opacity: 0;
+            animation: fadeInHero 2.2s ease-out forwards;
+        }
+
+        @keyframes fadeInHero {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+        }
+
+        .hero * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            max-width: 600px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            max-width: 600px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--dark);
+            padding: 12px 28px;
+            font-size: 1rem;
+            border-radius: var(--radius);
+            text-decoration: none;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        /* ------------------------ GENERAL CONTENT ------------------------- */
+
+        section {
+            padding: 70px 5%;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--green);
+            font-size: 2rem;
+            margin-bottom: 40px;
+        }
+
+        .about {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about img {
+            width: 100%;
+            border-radius: var(--radius);
+        }
+
+        .cards {
+            display: grid;
+            /* grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); */
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: var(--radius);
+            border: 2px solid var(--light-gold);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        /* ------------------------ FOOTER ------------------------- */
+
+        .footer {
+            background: #063a25;
+            padding: 7px 5% 7px;
+            color: #ffffff;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-logo {
+            height: 150px;
+        }
+
+        .footer-brand p {
+            max-width: 250px;
+            opacity: 0.85;
+        }
+
+        .footer-social img {
+            width: 28px;
+            margin-right: 12px;
+            filter: invert(1);
+            opacity: 0.8;
+            transition: 0.3s;
+        }
+
+        .footer-social img:hover {
+            opacity: 1;
+        }
+
+        .back-top {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 8px 18px;
+            font-size: 0.9rem;
+            background: transparent;
+            border: 1px solid #d4af37;
+            color: #d4af37;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .back-top:hover {
+            background: #d4af37;
+            color: #063a25;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 15px;
+            color: #f5e6b3;
+        }
+
+        .footer-links a {
+            display: block;
+            margin-bottom: 8px;
+            color: #ffffff;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: #d4af37;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* CONTACT */
+        .contact {
+            background: #f8f8f8;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .contact h2 {
+            color: #063a25;
+            margin-bottom: 15px;
+        }
+
+        .contact p {
+            color: #333;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        button {
+            background: #063a25;
+            color: #fff;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #d4af37;
+        }
+
+
+        /* TEAM */
+        .team {
+            background: #fff;
+            color: #333;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .team h2 {
+            color: #f5b942;
+            font-size: 2rem;
+            margin-bottom: 50px;
+        }
+
+        .team-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .team-card {
+            background: transparent;
+            perspective: 1000px;
+            width: 250px;
+            height: 500px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .team-card:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front,
+        .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 15px;
+            backface-visibility: hidden;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .card-front {
+            background: #fff;
+        }
+
+        .card-front img {
+            width: 100%;
+            height: 70%;
+            object-fit: cover;
+        }
+
+        .card-front h3 {
+            color: #063a25;
+            margin-top: 10px;
+        }
+
+        .card-front p {
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .card-back {
+            background: #f5b942;
+            color: white;
+            transform: rotateY(180deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-size: 0.95rem;
+            border-radius: 15px;
+        }
+
+        /* ----------------------- */
+        /*    PRELOADER STYLES     */
+        /* ----------------------- */
+        /* #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a5c36; */
+        /* NASMA green */
+        /* display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+        } */
+        /* 
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 6px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #d4af37; */
+        /* Gold */
+        /* border-radius: 50%;
+            animation: spin 1s linear infinite;
+        } */
+
+        /* Spin animation */
+        /* @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        } */
+
+        /* Typing text animation */
+        .typing-text {
+            color: #fcb103;
+            font-weight: 700;
+            border-right: 3px solid var(--gold);
+            padding-right: 5px;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0% {
+                border-color: var(--gold);
+            }
+
+            50% {
+                border-color: transparent;
+            }
+
+            100% {
+                border-color: var(--gold);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <header>
+        <div class="logo">
+            <img src="NAMSA_logo-removebg-preview.png" alt="NASMA Logo"
+                style="height:80px;width:150px;object-fit:cover;" />
+        </div>
+
+        <nav>
+            <a href="#about">About</a>
+            <a href="#awards">Award Categories</a>
+            <a href="#nominate">Nominate</a>
+            <a href="#sponsors">Sponsors</a>
+        </nav>
+    </header>
+
+    <!-- HERO WITH FADE-IN -->
+    <section class="hero">
+        <h1>
+            Celebrating Excellence in Nasarawa State<br>
+            <span class="typing-text"></span>
+        </h1>
+
+        <p>The Nasarawa State Merit Awards (NASMA) recognizes individuals, institutions, and initiatives
+            that are driving growth, excellence, and community impact across the state.</p>
+        <a href="#nominate" class="btn">Nominate a Candidate</a>
+    </section>
+
+    <section id="about">
+        <h2>About NASMA</h2>
+        <div class="about">
+            <img src="Award2.jpg" alt="Award Image" />
+            <div>
+                <p>The Nasarawa State Merit Awards Group (NASMAG) was established to celebrate outstanding individuals
+                    and organizations contributing to the development of Nasarawa State.</p>
+                <p>The annual event promotes excellence across education, health, sports, entrepreneurship, and
+                    community service.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="awards">
+        <h2>Award Categories</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Education</h3>
+                <p>Honoring individuals improving educational outcomes.</p>
+            </div>
+            <div class="card">
+                <h3>Health</h3>
+                <p>Recognizing health professionals and initiatives.</p>
+            </div>
+            <div class="card">
+                <h3>Sports</h3>
+                <p>Celebrating outstanding athletic achievement.</p>
+            </div>
+            <div class="card">
+                <h3>Community Service</h3>
+                <p>Acknowledging service-driven individuals.</p>
+            </div>
+            <div class="card">
+                <h3>Entrepreneurship</h3>
+                <p>Highlighting innovative entrepreneurs.</p>
+            </div>
+            <div class="card">
+                <h3>Public Service</h3>
+                <p>Honoring exemplary leadership and governance.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="nominate">
+        <h2>Nominate an Outstanding Individual</h2>
+        <p style="text-align:center; max-width:700px; margin:auto;">
+            Do you know someone making a meaningful impact in Nasarawa State?
+            Nominate them for recognition.
+        </p>
+        <div style="text-align:center; margin-top:20px;">
+            <a href="form.html" class="btn">Submit Nomination</a>
+        </div>
+    </section>
+
+    <section id="sponsors">
+        <h2>Our Sponsors</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Gold Sponsors</h3>
+                <p>Exclusive branding and premium visibility.</p>
+            </div>
+            <div class="card">
+                <h3>Silver Sponsors</h3>
+                <p>Logo placement and media mentions.</p>
+            </div>
+            <div class="card">
+                <h3>Bronze Sponsors</h3>
+                <p>Recognition and promotional benefits.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="team" id="team">
+        <h2>Meet Our Team</h2>
+        <div class="team-container">
+            <div class="team-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="Mr Ari.jpg" alt="Team Member" />
+                        <h3>Abdullahi Salihu Ari</h3>
+                        <p>Project Lead</p>
+                    </div>
+                    <div class="card-back">
+                        “Oversees planning and execution of diverse initiatives, setting strategy, coordinating teams,
+                        and ensuring every project aligns with mission and creates meaningful impact.”
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="" alt="Team Member" />
+                        <h3>Halima Gyan</h3>
+                        <p>Media & Communications Director</p>
+                    </div>
+                    <div class="card-back">
+                        “Designs and oversees operations, timelines, logistics, and strategy to ensure Red Spinel
+                        initiatives run smoothly, remain efficient, and align with organizational goals.”
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="{{ url_for('static', filename='images/Ohitoto-removebg-preview.png') }}"
+                            alt="Team Member" />
+                        <h3>Sadiq Sadiq</h3>
+                        <p>Strategy & Planning Director</p>
+                    </div>
+                    <div class="card-back">
+                        “Manages public engagement, social media, content creation, and press relations to communicate
+                        NASAM’s story, grow its audience, and strengthen its brand.”
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="{{ url_for('static', filename='images/Musa.jpg') }}" alt="Team Member" />
+                        <h3>Mary Alkali</h3>
+                        <p>Sponsorships & Partnerships Director</p>
+                    </div>
+                    <div class="card-back">
+                        “Leads funding efforts, builds strategic partnerships, engages stakeholders and communities, and
+                        secures support needed to ensure the success of all Red Spinel initiatives.”
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="DSC_9068.jpg" alt="Team Member" />
+                        <h3>Gabriel Simeon</h3>
+                        <p>I.T Consultant</p>
+                    </div>
+                    <div class="card-back">
+                        “Manages public engagement, social media, content creation, and press relations to communicate
+                        NASAM’s story, grow its audience, and strengthen its brand.”
+                    </div>
+                </div>
+            </div>
+
+    </section>
+
+
+    <!-- 🔹 Contact Section -->
+    <section class="contact" id="contact">
+        <h2>📩 Contact Us</h2>
+        <p>Have questions, feedback, or partnership ideas? Reach out — we’d love to hear from you!</p>
+
+        <form action="https://formsubmit.co/redspinelnig@gmail.com" method="POST" class="contact-form">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" value="https://web-production-3ed03.up.railway.app/">
+
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
+
+
+    </section>
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <img src="NAMSA_logo-removebg-preview.png" class="footer-logo" alt="NASMA Logo" />
+                <p>Empowering excellence across Nasarawa State through recognition, merit, and community impact.</p>
+
+                <div class="footer-social">
+                    <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/174/174848.png" alt="Facebook"></a>
+                    <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384063.png" alt="Instagram"></a>
+                    <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/5969/5969020.png" alt="X"></a>
+                </div>
+
+                <a href="#" class="back-top">⬆ BACK TO TOP</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Site Map</h4>
+                <a href="#about">About</a>
+                <a href="#awards">Award Categories</a>
+                <a href="#nominate">Nominate</a>
+                <a href="#sponsors">Sponsors</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+                <a href="#">Sponsorship Policy</a>
+                <a href="#">Careers</a>
+            </div>
+        </div>
+
+        <p class="footer-bottom">
+            © 2025 Nasarawa State Merit Awards (NASMA). All Rights Reserved.
+        </p>
+    </footer>
+    <script>
+        window.addEventListener("load", () => {
+            const preloader = document.getElementById("preloader");
+            preloader.style.opacity = "0";
+            preloader.style.transition = "opacity 0.6s ease";
+
+            setTimeout(() => {
+                preloader.style.display = "none";
+            }, 600);
+        });
+    </script>
+    <script>
+        const phrases = [
+            "Honoring Leaders.",
+            "Empowering Growth.",
+            "Celebrating Innovation.",
+            "Inspiring Community Impact.",
+            "Recognizing Excellence."
+        ];
+
+        let i = 0;
+        let j = 0;
+        let currentPhrase = [];
+        let isDeleting = false;
+
+        function loop() {
+            const typingText = document.querySelector(".typing-text");
+
+            typingText.innerHTML = currentPhrase.join("");
+
+            if (!isDeleting && j <= phrases[i].length) {
+                currentPhrase.push(phrases[i][j]);
+                j++;
+            }
+
+            if (isDeleting && j > 0) {
+                currentPhrase.pop(phrases[i][j]);
+                j--;
+            }
+
+            if (j === phrases[i].length) {
+                setTimeout(() => (isDeleting = true), 1000); // pause before deleting
+            }
+
+            if (isDeleting && j === 0) {
+                isDeleting = false;
+                i++;
+                if (i === phrases.length) i = 0;
+            }
+
+            const speed = isDeleting ? 50 : 120;
+            setTimeout(loop, speed);
+        }
+
+        loop();
+    </script>
+
+</body>
+
+</html>
